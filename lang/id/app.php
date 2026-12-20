@@ -89,7 +89,6 @@ return [
     'qa_delete' => 'Hapus',
 
     // Certificate & Async Queue PDF
-    'certificate_section_title' => 'e-Certificate Peserta',
     'certificate_ready' => 'PDF Siap Diunduh',
     'certificate_processing' => 'Diproses di Antrean (Queue)',
     'download_pdf_btn' => 'Unduh e-Certificate (PDF)',
@@ -99,8 +98,6 @@ return [
     'cert_subheading' => 'Diberikan sebagai penghargaan kepada:',
     'cert_has_participated' => 'Atas partisipasi aktif sebagai Peserta dalam kegiatan:',
     'cert_number' => 'Nomor Sertifikat',
-    'cert_date' => 'Tanggal Pelaksanaan',
-    'cert_verified_via' => 'Terverifikasi melalui',
 
     // My Events
     'my_events_title' => 'Kegiatan Saya',
@@ -133,7 +130,6 @@ return [
     'col_speaker' => 'Narasumber',
     'col_date' => 'Jadwal',
     'col_quota' => 'Kuota',
-    'col_status' => 'Status',
     'col_actions' => 'Aksi',
     'col_participant' => 'Peserta',
     'col_institution' => 'Instansi',

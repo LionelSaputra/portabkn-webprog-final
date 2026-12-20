@@ -89,7 +89,6 @@ return [
     'qa_delete' => 'Delete',
 
     // Certificate & Async Queue PDF
-    'certificate_section_title' => 'Participant e-Certificate',
     'certificate_ready' => 'PDF Ready to Download',
     'certificate_processing' => 'Queued in Background',
     'download_pdf_btn' => 'Download e-Certificate (PDF)',
@@ -99,8 +98,6 @@ return [
     'cert_subheading' => 'Proudly presented to:',
     'cert_has_participated' => 'For active participation as an Attendee in:',
     'cert_number' => 'Certificate No.',
-    'cert_date' => 'Event Date',
-    'cert_verified_via' => 'Verified via',
 
     // My Events
     'my_events_title' => 'My Events',
@@ -133,7 +130,6 @@ return [
     'col_speaker' => 'Speaker',
     'col_date' => 'Schedule',
     'col_quota' => 'Quota',
-    'col_status' => 'Status',
     'col_actions' => 'Actions',
     'col_participant' => 'Participant',
     'col_institution' => 'Institution',
