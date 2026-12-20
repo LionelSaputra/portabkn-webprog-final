@@ -27,7 +27,7 @@
 - **PHP** 8.2 atau lebih baru (dengan ekstensi `pdo_mysql`, `mbstring`, `openssl`, `gd`)
 - **Composer** 2.x
 - **XAMPP** (MySQL / MariaDB)
-- **Koneksi internet** (untuk memuat Bootstrap 5 CDN, Bootstrap Icons, Google Fonts, dan gambar cover)
+- **Koneksi internet** (untuk memuat Bootstrap 5 CDN, Bootstrap Icons, dan Google Fonts; gambar cover sudah tersimpan lokal di `public/images/`)
 - *(Tidak perlu Node.js / `npm run dev` karena frontend memakai Bootstrap 5 CDN dan CSS minimal di `public/css/portabkn.css`)*
 
 ---
@@ -151,7 +151,7 @@ Semua **11 pengujian (150 assertions)** mencakup katalog & filter, pergantian ba
 - **Error `SQLSTATE[HY000] [2002] Connection refused`:** Layanan **MySQL** di XAMPP Control Panel belum dinyalakan. Klik **Start** pada MySQL lalu muat ulang halaman.
 - **Sertifikat PDF berstatus *sedang diproses* saat diunduh:** Jalankan `php artisan queue:work` di terminal terpisah agar antrean pembuatan PDF diproses, lalu muat ulang halaman. *(Alternatif cepat saat demo: klik **Pratinjau / Cetak HTML**).*
 - **Error `No application encryption key has been specified`:** Jalankan `php artisan key:generate`.
-- **Tampilan kehilangan style atau gambar tidak muncul:** Pastikan perangkat terhubung ke internet karena Bootstrap 5.3.3, Bootstrap Icons, Google Fonts (`DM Sans` & `JetBrains Mono`), dan gambar placeholder dimuat dari CDN.
+- **Tampilan kehilangan style:** Pastikan perangkat terhubung ke internet karena Bootstrap 5.3.3, Bootstrap Icons, dan Google Fonts (`DM Sans` & `JetBrains Mono`) dimuat dari CDN. Gambar cover kegiatan sudah tersimpan lokal di `public/images/` menggunakan `{{ asset(...) }}`.
 
 ---
 

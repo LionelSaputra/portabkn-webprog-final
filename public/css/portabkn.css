@@ -46,6 +46,9 @@ a { text-underline-offset: 3px; }
     --bs-nav-pills-link-active-bg: #1d6ce0;
 }
 
+.form-control, .form-select, .input-group-text { border-color: #cbd5e1; }
+.form-check-input { border: 1.5px solid #94a3b8; }
+
 .nav-underline {
     --bs-nav-underline-link-active-color: #1d6ce0;
 }

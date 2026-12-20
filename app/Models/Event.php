@@ -65,6 +65,26 @@ class Event extends Model
         return $this->status === 'open';
     }
 
+    public function defaultImagePath(): string
+    {
+        $bySlug = [
+            'webinar' => 'images/event-webinar.jpg',
+            'sosialisasi' => 'images/event-sosialisasi.jpg',
+            'pelatihan' => 'images/event-pelatihan.jpg',
+            'bimbingan-teknis' => 'images/event-bimtek.jpg',
+        ];
+
+        $slug = $this->category?->slug;
+
+        if ($slug && isset($bySlug[$slug])) {
+            return $bySlug[$slug];
+        }
+
+        $fallback = array_values($bySlug);
+
+        return $fallback[(int) $this->id % count($fallback)];
+    }
+
     public function remainingQuota(): int
     {
         $used = $this->registrations_count ?? $this->registrations()->count();

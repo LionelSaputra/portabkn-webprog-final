@@ -50,7 +50,7 @@
 
             <div class="col-lg-7">
                 <div class="position-relative rounded-4 overflow-hidden shadow-sm">
-                    <img src="https://picsum.photos/seed/portabkn-banner/960/560" class="w-100 hero-cover" alt="{{ $featured?->title ?? __('app.hero_title') }}">
+                    <img src="{{ asset('images/hero-banner.jpg') }}" class="w-100 hero-cover" alt="{{ $featured?->title ?? __('app.hero_title') }}">
                     <div class="card-img-overlay listing-scrim d-flex flex-column justify-content-between p-3 p-md-4 text-white">
                         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
                             <span class="badge bg-white text-dark fw-semibold px-3 py-2 shadow-sm">
@@ -127,7 +127,7 @@
                 <div class="col">
                     <div class="card listing-card border rounded-4 shadow-sm h-100 overflow-hidden">
                         <div class="position-relative">
-                            <img src="{{ $event->image_url ?: 'https://picsum.photos/seed/portabkn-'.$event->id.'/800/420' }}"
+                            <img src="{{ $event->image_url && ! str_contains($event->image_url, 'picsum.photos') ? $event->image_url : asset($event->defaultImagePath()) }}"
                                  class="w-100 listing-cover" alt="{{ $event->title }}">
 
                             <div class="card-img-overlay listing-scrim d-flex flex-column justify-content-between p-3 text-white">

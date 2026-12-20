@@ -40,7 +40,7 @@
         {{-- Kolom Kiri: Poster, Deskripsi & Ruang Webinar Interaktif --}}
         <div class="col-lg-8">
             <div class="card border rounded-4 shadow-sm overflow-hidden mb-4">
-                <img src="{{ $event->image_url ?: 'https://picsum.photos/seed/portabkn-'.$event->id.'/800/420' }}"
+                <img src="{{ $event->image_url && ! str_contains($event->image_url, 'picsum.photos') ? $event->image_url : asset($event->defaultImagePath()) }}"
                      class="w-100 object-fit-cover" style="max-height: 340px;" alt="{{ $event->title }}">
 
                 <div class="card-body p-4">

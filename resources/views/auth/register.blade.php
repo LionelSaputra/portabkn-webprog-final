@@ -9,7 +9,7 @@
             <div class="card border rounded-4 shadow-sm overflow-hidden">
                 <div class="row g-0">
                     <div class="col-md-5 d-none d-md-block position-relative">
-                        <img src="https://picsum.photos/seed/portabkn-office/720/900"
+                        <img src="{{ asset('images/auth-office.jpg') }}"
                              class="w-100 h-100 object-fit-cover" alt="PortaBKN">
                         <div class="card-img-overlay listing-scrim d-flex flex-column justify-content-end p-4 text-white">
                             <h2 class="h5 fw-bold mb-2">{{ __('app.auth_panel_title') }}</h2>
@@ -71,10 +71,6 @@
                                     <input type="password" id="password_confirmation" name="password_confirmation" class="form-control" required>
                                 </div>
                             </div>
-
-                            <p class="small text-secondary mb-3">
-                                <i class="bi bi-shield-lock me-1 text-primary"></i>{{ __('app.nik_privacy_note') }}
-                            </p>
 
                             <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold">{{ __('app.register') }}</button>
                         </form>

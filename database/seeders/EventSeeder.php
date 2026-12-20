@@ -64,7 +64,7 @@ class EventSeeder extends Seeder
                     ? now()->subDays($faker->numberBetween(3, 12))->setTime(9, 0)
                     : now()->addDays($i * 3)->setTime(9, 0),
                 'quota' => $faker->randomElement([50, 80, 100, 150, 200]),
-                'image_url' => "https://picsum.photos/seed/portabkn-{$i}/800/420",
+                'image_url' => null,
                 'webinar_url' => 'https://www.youtube.com/watch?v=M7lc1UVf-VE',
                 'material_url' => "https://drive.google.com/file/d/materi-portabkn-{$i}/view",
                 'status' => $isCompleted ? 'completed' : 'open',

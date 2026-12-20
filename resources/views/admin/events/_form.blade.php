@@ -66,7 +66,7 @@
     <div class="col-12">
         <label class="form-label fw-semibold">{{ __('app.field_image_url') }}</label>
         <input type="url" name="image_url" value="{{ old('image_url', $event->image_url ?? '') }}"
-               class="form-control @error('image_url') is-invalid @enderror" placeholder="https://picsum.photos/seed/portabkn/800/420">
+               class="form-control @error('image_url') is-invalid @enderror" placeholder="https://example.com/poster-kegiatan.jpg">
         @error('image_url') <div class="invalid-feedback">{{ $message }}</div> @enderror
     </div>
 
