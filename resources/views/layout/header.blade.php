@@ -34,18 +34,8 @@
                         </li>
                     @elseif (Auth::user()->isAdmin())
                         <li class="nav-item">
-                            <a class="nav-link {{ request()->routeIs('admin.events.*') ? 'active text-primary fw-semibold' : 'text-secondary' }}" href="{{ route('admin.events.index') }}">
-                                {{ __('app.tab_events') }}
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link {{ request()->routeIs('admin.categories.*') ? 'active text-primary fw-semibold' : 'text-secondary' }}" href="{{ route('admin.categories.index') }}">
-                                {{ __('app.tab_categories') }}
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link {{ request()->routeIs('admin.speakers.*') ? 'active text-primary fw-semibold' : 'text-secondary' }}" href="{{ route('admin.speakers.index') }}">
-                                {{ __('app.tab_speakers') }}
+                            <a class="nav-link {{ request()->routeIs('admin.*') ? 'active text-primary fw-semibold' : 'text-secondary' }}" href="{{ route('admin.events.index') }}">
+                                {{ __('app.nav_admin_events') }}
                             </a>
                         </li>
                     @endif

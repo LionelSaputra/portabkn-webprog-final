@@ -22,13 +22,13 @@
             </div>
         </div>
         <div class="col-md-4">
-            <div class="card bg-primary text-white border-0 rounded-4 shadow-sm p-3 h-100">
+            <div class="card border rounded-4 shadow-sm p-3 h-100">
                 <div class="d-flex justify-content-between align-items-center gap-2">
                     <div>
-                        <div class="small text-white">{{ __('app.stat_total_registrations') }}</div>
-                        <div class="fs-3 fw-bold tabular-nums text-white">{{ $stats['total_registrations'] }}</div>
+                        <div class="small text-secondary">{{ __('app.stat_total_registrations') }}</div>
+                        <div class="fs-3 fw-bold tabular-nums text-dark">{{ $stats['total_registrations'] }}</div>
                     </div>
-                    <span class="bg-white bg-opacity-25 text-white rounded-circle d-inline-flex align-items-center justify-content-center flex-shrink-0" style="width: 42px; height: 42px;">
+                    <span class="bg-info-subtle text-dark rounded-circle d-inline-flex align-items-center justify-content-center flex-shrink-0" style="width: 42px; height: 42px;">
                         <i class="bi bi-people fs-5"></i>
                     </span>
                 </div>
