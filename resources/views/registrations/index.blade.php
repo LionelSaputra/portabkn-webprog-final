@@ -72,7 +72,7 @@
             @endforeach
         </div>
 
-        <div class="d-flex justify-content-center mt-4">{{ $registrations->links() }}</div>
+        <div class="mt-4">{{ $registrations->links() }}</div>
     @endif
 </div>
 @endsection

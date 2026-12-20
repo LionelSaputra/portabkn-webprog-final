@@ -39,6 +39,11 @@ a { text-underline-offset: 3px; }
 .pagination {
     --bs-pagination-active-bg: #1d6ce0;
     --bs-pagination-active-border-color: #1d6ce0;
+    gap: 4px;
+}
+
+.nav-pills {
+    --bs-nav-pills-link-active-bg: #1d6ce0;
 }
 
 .nav-underline {

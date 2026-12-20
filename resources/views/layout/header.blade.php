@@ -52,12 +52,6 @@
                     <a class="btn btn-link btn-sm text-dark text-decoration-none fw-semibold" href="{{ route('login') }}">{{ __('app.login') }}</a>
                     <a class="btn btn-primary btn-sm rounded-pill px-3 fw-semibold" href="{{ route('register') }}">{{ __('app.register') }}</a>
                 @else
-                    @if (Auth::user()->isAdmin())
-                        <a class="btn btn-primary btn-sm rounded-pill px-3 fw-semibold d-none d-md-inline-flex align-items-center gap-1" href="{{ route('admin.events.create') }}">
-                            <i class="bi bi-plus-lg"></i> {{ __('app.add_event_btn') }}
-                        </a>
-                    @endif
-
                     <div class="dropdown">
                         <button class="btn btn-light border rounded-pill btn-sm dropdown-toggle fw-semibold d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown">
                             <span>{{ Auth::user()->name }}</span>

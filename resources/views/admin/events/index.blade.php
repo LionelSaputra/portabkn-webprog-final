@@ -142,7 +142,7 @@
                 </div>
             </div>
 
-            <div class="d-flex justify-content-center mt-4">{{ $events->links() }}</div>
+            <div class="mt-4">{{ $events->links() }}</div>
         </div>
     </div>
 </div>
