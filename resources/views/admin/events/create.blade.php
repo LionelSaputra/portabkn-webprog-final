@@ -4,12 +4,8 @@
 
 @section('konten')
 <div class="container py-4">
-    <div class="row g-4">
-        <div class="col-lg-3">
-            @include('admin.partials.sidebar')
-        </div>
-
-        <div class="col-lg-9">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
             <a href="{{ route('admin.events.index') }}" class="text-decoration-none small fw-semibold d-inline-block mb-3">
                 <i class="bi bi-arrow-left me-1"></i>{{ __('app.nav_admin_events') }}
             </a>

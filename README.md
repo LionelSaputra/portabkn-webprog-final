@@ -129,8 +129,8 @@ Buka browser di **`http://127.0.0.1:8000`**.
 ### 4. Admin (`admin@portabkn.id`)
 1. Login sebagai Admin lalu buka menu **Kelola Kegiatan** di navbar.
 2. Pantau 4 kartu statistik utama (*Total Kegiatan*, *Pendaftaran Dibuka*, *Total Kuota*, *Total Pendaftar*) serta distribusi jumlah kegiatan per kategori.
-3. Gunakan sidebar gelap di sebelah kiri untuk mengelola data secara dinamis:
-   - **Kelola Kegiatan / Tambah Kegiatan:** Tambah, edit, hapus kegiatan, serta kelola daftar peserta dan presensinya.
+3. Gunakan menu navigasi di header untuk mengelola data secara dinamis:
+   - **Kelola Kegiatan:** Tambah (`+ Tambah Kegiatan`), edit, hapus kegiatan, serta kelola daftar peserta dan presensinya.
    - **Kelola Kategori:** Tambah, ubah nama/warna badge, atau hapus kategori *(kategori yang masih dipakai kegiatan otomatis dilindungi dari penghapusan)*.
    - **Kelola Narasumber:** Tambah akun narasumber baru, ubah profil/kata sandi, atau hapus narasumber *(narasumber yang masih memiliki jadwal aktif tidak bisa dihapus)*.
 

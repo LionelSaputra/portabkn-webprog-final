@@ -42,10 +42,6 @@ a { text-underline-offset: 3px; }
     gap: 4px;
 }
 
-.nav-pills {
-    --bs-nav-pills-link-active-bg: #1d6ce0;
-}
-
 .nav-underline {
     --bs-nav-underline-link-active-color: #1d6ce0;
 }
