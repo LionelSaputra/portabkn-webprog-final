@@ -127,7 +127,7 @@
                 <div class="col">
                     <div class="card listing-card border rounded-4 shadow-sm h-100 overflow-hidden">
                         <div class="position-relative">
-                            <img src="{{ $event->image_url && ! str_contains($event->image_url, 'picsum.photos') ? $event->image_url : asset($event->defaultImagePath()) }}"
+                            <img src="{{ $event->coverImageUrl() }}"
                                  class="w-100 listing-cover" alt="{{ $event->title }}">
 
                             <div class="card-img-overlay listing-scrim d-flex flex-column justify-content-between p-3 text-white">

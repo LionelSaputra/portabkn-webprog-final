@@ -9,6 +9,8 @@ return [
     'integer' => 'Kolom :attribute harus berupa angka bulat.',
     'date' => 'Kolom :attribute harus berupa tanggal yang valid.',
     'url' => 'Kolom :attribute harus berupa URL yang valid (contoh: https://...).',
+    'image' => 'Kolom :attribute harus berupa file gambar.',
+    'mimes' => 'Kolom :attribute harus berformat: :values.',
     'digits' => 'Kolom :attribute harus terdiri dari tepat :digits digit angka.',
     'exists' => ':attribute yang dipilih tidak valid.',
     'in' => ':attribute yang dipilih tidak valid.',
@@ -22,6 +24,7 @@ return [
     'max' => [
         'numeric' => 'Kolom :attribute maksimal bernilai :max.',
         'string' => 'Kolom :attribute maksimal terdiri dari :max karakter.',
+        'file' => 'Ukuran file :attribute maksimal :max KB.',
     ],
 
     'attributes' => [
@@ -32,7 +35,7 @@ return [
         'location' => 'lokasi',
         'event_date' => 'tanggal & waktu pelaksanaan',
         'quota' => 'kuota peserta',
-        'image_url' => 'URL poster',
+        'image' => 'poster kegiatan',
         'webinar_url' => 'URL webinar',
         'material_url' => 'URL materi',
         'status' => 'status',

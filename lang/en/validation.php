@@ -9,6 +9,8 @@ return [
     'integer' => 'The :attribute field must be an integer.',
     'date' => 'The :attribute field must be a valid date.',
     'url' => 'The :attribute field must be a valid URL.',
+    'image' => 'The :attribute field must be an image.',
+    'mimes' => 'The :attribute field must be a file of type: :values.',
     'digits' => 'The :attribute field must be exactly :digits digits.',
     'exists' => 'The selected :attribute is invalid.',
     'in' => 'The selected :attribute is invalid.',
@@ -22,6 +24,7 @@ return [
     'max' => [
         'numeric' => 'The :attribute field must not be greater than :max.',
         'string' => 'The :attribute field must not be greater than :max characters.',
+        'file' => 'The :attribute field must not be greater than :max kilobytes.',
     ],
 
     'attributes' => [
@@ -32,7 +35,7 @@ return [
         'location' => 'location',
         'event_date' => 'event date',
         'quota' => 'quota',
-        'image_url' => 'poster URL',
+        'image' => 'event poster',
         'webinar_url' => 'webinar URL',
         'material_url' => 'material URL',
         'status' => 'status',

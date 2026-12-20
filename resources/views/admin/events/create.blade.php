@@ -15,7 +15,7 @@
             </a>
             <div class="card border rounded-4 shadow-sm p-4">
                 <h1 class="h4 fw-bold mb-3 text-dark">{{ __('app.create_event_title') }}</h1>
-                <form action="{{ route('admin.events.store') }}" method="POST">
+                <form action="{{ route('admin.events.store') }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     @include('admin.events._form')
                     <div class="d-flex justify-content-end gap-2 mt-4">

@@ -11,7 +11,9 @@ use App\Models\Registration;
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\Storage;
@@ -505,5 +507,70 @@ class PortaBknTest extends TestCase
             ->delete(route('admin.speakers.destroy', $newSpeaker))
             ->assertSessionHas('success');
         $this->assertDatabaseMissing('users', ['id' => $newSpeaker->id]);
+    }
+
+    public function test_admin_can_upload_and_clean_up_event_poster_image(): void
+    {
+        $f = $this->createFixtures();
+
+        // File non-gambar harus ditolak validasi
+        $this->actingAs($f['admin'])
+            ->post(route('admin.events.store'), [
+                'title' => 'Event File Salah',
+                'category_id' => $f['category']->id,
+                'speaker_id' => $f['speaker']->id,
+                'description' => 'Menguji penolakan upload file non-gambar.',
+                'location' => 'Zoom Webinar',
+                'event_date' => now()->addDays(7)->format('Y-m-d\TH:i'),
+                'quota' => 30,
+                'status' => 'open',
+                'image' => UploadedFile::fake()->create('dokumen.pdf', 100, 'application/pdf'),
+            ])
+            ->assertSessionHasErrors('image');
+
+        // Upload gambar JPEG valid tersimpan di public/images/uploads/ dan otomatis terhapus saat event dihapus
+        $fakeJpg = UploadedFile::fake()->createWithContent(
+            'poster.jpg',
+            file_get_contents(public_path('images/event-webinar.jpg'))
+        );
+
+        $uploadedPath = null;
+
+        try {
+            $this->actingAs($f['admin'])
+                ->post(route('admin.events.store'), [
+                    'title' => 'Event Poster Upload',
+                    'category_id' => $f['category']->id,
+                    'speaker_id' => $f['speaker']->id,
+                    'description' => 'Menguji upload poster langsung dari form admin.',
+                    'location' => 'Auditorium BKN',
+                    'event_date' => now()->addDays(8)->format('Y-m-d\TH:i'),
+                    'quota' => 50,
+                    'status' => 'open',
+                    'image' => $fakeJpg,
+                ])
+                ->assertRedirect(route('admin.events.index'))
+                ->assertSessionHas('success');
+
+            $event = Event::where('title', 'Event Poster Upload')->firstOrFail();
+            $uploadedPath = $event->image_url;
+
+            $this->assertStringStartsWith('images/uploads/', $uploadedPath);
+            $this->assertTrue(File::exists(public_path($uploadedPath)));
+
+            $this->get(route('events.show', $event))
+                ->assertOk()
+                ->assertSee($uploadedPath);
+
+            $this->actingAs($f['admin'])
+                ->delete(route('admin.events.destroy', $event))
+                ->assertRedirect(route('admin.events.index'));
+
+            $this->assertFalse(File::exists(public_path($uploadedPath)));
+        } finally {
+            if ($uploadedPath && File::exists(public_path($uploadedPath))) {
+                File::delete(public_path($uploadedPath));
+            }
+        }
     }
 }

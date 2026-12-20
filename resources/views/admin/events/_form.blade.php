@@ -64,10 +64,16 @@
     </div>
 
     <div class="col-12">
-        <label class="form-label fw-semibold">{{ __('app.field_image_url') }}</label>
-        <input type="url" name="image_url" value="{{ old('image_url', $event->image_url ?? '') }}"
-               class="form-control @error('image_url') is-invalid @enderror" placeholder="https://example.com/poster-kegiatan.jpg">
-        @error('image_url') <div class="invalid-feedback">{{ $message }}</div> @enderror
+        <label for="image" class="form-label fw-semibold">{{ __('app.field_image_upload') }}</label>
+        <input type="file" id="image" name="image" accept="image/jpeg,image/png,image/webp"
+               class="form-control @error('image') is-invalid @enderror">
+        @error('image') <div class="invalid-feedback">{{ $message }}</div> @enderror
+        <div class="form-text">{{ __('app.field_image_hint') }}</div>
+        @if (! empty($event?->image_url) && str_starts_with($event->image_url, 'images/uploads/'))
+            <div class="mt-2">
+                <img src="{{ asset($event->image_url) }}" alt="{{ $event->title }}" class="rounded-3 border" style="height: 80px; width: 140px; object-fit: cover;">
+            </div>
+        @endif
     </div>
 
     <div class="col-md-6">

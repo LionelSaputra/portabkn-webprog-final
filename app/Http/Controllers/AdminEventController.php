@@ -7,6 +7,8 @@ use App\Models\Event;
 use App\Models\Registration;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
 class AdminEventController extends Controller
@@ -46,7 +48,14 @@ class AdminEventController extends Controller
 
     public function store(Request $request)
     {
-        Event::create($this->validateEvent($request));
+        $data = $this->validateEvent($request);
+        unset($data['image']);
+
+        if ($path = $this->storeUploadedImage($request)) {
+            $data['image_url'] = $path;
+        }
+
+        Event::create($data);
 
         return redirect()->route('admin.events.index')->with('success', __('app.event_created'));
     }
@@ -61,13 +70,21 @@ class AdminEventController extends Controller
 
     public function update(Request $request, Event $event)
     {
-        $event->update($this->validateEvent($request));
+        $data = $this->validateEvent($request);
+        unset($data['image']);
+
+        if ($path = $this->storeUploadedImage($request, $event)) {
+            $data['image_url'] = $path;
+        }
+
+        $event->update($data);
 
         return redirect()->route('admin.events.index')->with('success', __('app.event_updated'));
     }
 
     public function destroy(Event $event)
     {
+        $this->deleteUploadedImage($event->image_url);
         $event->delete();
 
         return redirect()->route('admin.events.index')->with('success', __('app.event_deleted'));
@@ -106,10 +123,34 @@ class AdminEventController extends Controller
             'location' => ['required', 'string', 'max:150'],
             'event_date' => ['required', 'date'],
             'quota' => ['required', 'integer', 'min:1', 'max:10000'],
-            'image_url' => ['nullable', 'url', 'max:255'],
+            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
             'webinar_url' => ['nullable', 'url', 'max:255'],
             'material_url' => ['nullable', 'url', 'max:255'],
             'status' => ['required', 'in:open,completed'],
         ]);
+    }
+
+    private function storeUploadedImage(Request $request, ?Event $existing = null): ?string
+    {
+        if (! $request->hasFile('image')) {
+            return null;
+        }
+
+        $file = $request->file('image');
+        $filename = Str::uuid().'.'.$file->extension();
+        $file->move(public_path('images/uploads'), $filename);
+
+        if ($existing) {
+            $this->deleteUploadedImage($existing->image_url);
+        }
+
+        return 'images/uploads/'.$filename;
+    }
+
+    private function deleteUploadedImage(?string $path): void
+    {
+        if ($path && str_starts_with($path, 'images/uploads/') && File::exists(public_path($path))) {
+            File::delete(public_path($path));
+        }
     }
 }

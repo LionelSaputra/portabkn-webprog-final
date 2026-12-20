@@ -85,6 +85,17 @@ class Event extends Model
         return $fallback[(int) $this->id % count($fallback)];
     }
 
+    public function coverImageUrl(): string
+    {
+        if (! empty($this->image_url) && ! str_contains($this->image_url, 'picsum.photos')) {
+            return str_starts_with($this->image_url, 'http://') || str_starts_with($this->image_url, 'https://')
+                ? $this->image_url
+                : asset($this->image_url);
+        }
+
+        return asset($this->defaultImagePath());
+    }
+
     public function remainingQuota(): int
     {
         $used = $this->registrations_count ?? $this->registrations()->count();
