@@ -19,7 +19,6 @@ return [
     // Hero & Catalog
     'hero_title' => 'Discover Civil Service Events & Webinars',
     'hero_subtitle' => 'Register for trainings, briefings, and workshops in one unified portal with online attendance and PDF e-Certificates.',
-    'browse_featured_categories' => 'Browse by category:',
     'featured_event_badge' => 'Featured Event',
     'room_open' => 'Open',
     'room_locked' => 'Locked',
@@ -169,12 +168,6 @@ return [
     'register_heading' => 'Create Participant Account',
     'auth_panel_title' => 'One Portal for All Civil Service Webinars',
     'auth_panel_desc' => 'Access event schedules, live sessions, verified attendance, and digital e-Certificates.',
-    'feature_pii_title' => 'Encrypted NIK Protection',
-    'feature_pii_desc' => 'Participant identity numbers are automatically AES-256 encrypted at the database layer.',
-    'feature_token_title' => 'Live Token Hybrid Attendance',
-    'feature_token_desc' => 'Verify online attendance via 5-minute rotating Live Tokens alongside manual check-in.',
-    'feature_pdf_title' => 'Queued PDF e-Certificates',
-    'feature_pdf_desc' => 'Official certificates render asynchronously in the background and stay ready to download.',
 
     // Flash Messages
     'unauthorized' => 'You do not have permission to access that page.',

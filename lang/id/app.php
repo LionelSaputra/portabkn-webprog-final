@@ -19,7 +19,6 @@ return [
     // Hero & Catalog
     'hero_title' => 'Temukan Kegiatan & Webinar Kepegawaian',
     'hero_subtitle' => 'Daftar sosialisasi, pelatihan, dan bimbingan teknis dalam satu portal terpadu dengan presensi online dan e-Certificate PDF.',
-    'browse_featured_categories' => 'Jelajahi kategori:',
     'featured_event_badge' => 'Kegiatan Pilihan',
     'room_open' => 'Terbuka',
     'room_locked' => 'Terkunci',
@@ -169,12 +168,6 @@ return [
     'register_heading' => 'Buat Akun Peserta',
     'auth_panel_title' => 'Satu Portal untuk Seluruh Kegiatan Kepegawaian',
     'auth_panel_desc' => 'Akses jadwal webinar, ruang siaran langsung, presensi online, dan e-Certificate terverifikasi.',
-    'feature_pii_title' => 'Proteksi Data NIK',
-    'feature_pii_desc' => 'Data identitas peserta otomatis dienkripsi AES-256 pada tingkat database.',
-    'feature_token_title' => 'Presensi Hybrid Live Token',
-    'feature_token_desc' => 'Verifikasi kehadiran online dengan kode Live Token berganti tiap 5 menit serta presensi manual.',
-    'feature_pdf_title' => 'e-Certificate PDF Otomatis',
-    'feature_pdf_desc' => 'Sertifikat resmi diproses melalui antrean latar belakang dan siap diunduh.',
 
     // Flash Messages
     'unauthorized' => 'Anda tidak memiliki hak akses untuk membuka halaman tersebut.',

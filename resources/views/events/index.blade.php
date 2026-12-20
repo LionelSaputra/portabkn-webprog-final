@@ -17,7 +17,7 @@
                 <h1 class="fw-bold h2 mb-2 text-dark">{{ __('app.hero_title') }}</h1>
                 <p class="text-secondary mb-4">{{ __('app.hero_subtitle') }}</p>
 
-                <div class="bg-light border rounded-4 p-3 mb-3">
+                <div class="bg-light border rounded-4 p-3">
                     <form action="{{ route('events.index') }}" method="GET" class="vstack gap-2">
                         <div class="input-group">
                             <span class="input-group-text bg-white border-end-0 text-secondary"><i class="bi bi-search"></i></span>
@@ -45,18 +45,6 @@
                             @endif
                         </div>
                     </form>
-                </div>
-
-                <div>
-                    <div class="small text-secondary mb-2">{{ __('app.browse_featured_categories') }}</div>
-                    <div class="d-flex flex-wrap gap-2 small">
-                        @foreach ($categories->take(4) as $category)
-                            <a href="{{ route('events.index', ['category' => $category->slug]) }}"
-                               class="badge rounded-pill text-decoration-none fw-medium px-3 py-2 {{ request('category') === $category->slug ? 'bg-primary text-white' : 'bg-light text-dark border' }}">
-                                {{ $category->name }}
-                            </a>
-                        @endforeach
-                    </div>
                 </div>
             </div>
 
@@ -193,38 +181,5 @@
             {{ $events->links() }}
         </div>
     @endif
-
-    {{-- Platform Highlights Band --}}
-    <div class="bg-white border rounded-4 p-4 mt-5">
-        <div class="row g-4">
-            <div class="col-md-4 d-flex gap-3">
-                <div class="bg-primary-subtle text-primary rounded-circle d-inline-flex align-items-center justify-content-center flex-shrink-0" style="width: 44px; height: 44px;">
-                    <i class="bi bi-shield-lock fs-5"></i>
-                </div>
-                <div>
-                    <h3 class="h6 fw-bold mb-1">{{ __('app.feature_pii_title') }}</h3>
-                    <p class="small text-secondary mb-0">{{ __('app.feature_pii_desc') }}</p>
-                </div>
-            </div>
-            <div class="col-md-4 d-flex gap-3">
-                <div class="bg-primary-subtle text-primary rounded-circle d-inline-flex align-items-center justify-content-center flex-shrink-0" style="width: 44px; height: 44px;">
-                    <i class="bi bi-key fs-5"></i>
-                </div>
-                <div>
-                    <h3 class="h6 fw-bold mb-1">{{ __('app.feature_token_title') }}</h3>
-                    <p class="small text-secondary mb-0">{{ __('app.feature_token_desc') }}</p>
-                </div>
-            </div>
-            <div class="col-md-4 d-flex gap-3">
-                <div class="bg-primary-subtle text-primary rounded-circle d-inline-flex align-items-center justify-content-center flex-shrink-0" style="width: 44px; height: 44px;">
-                    <i class="bi bi-file-earmark-check fs-5"></i>
-                </div>
-                <div>
-                    <h3 class="h6 fw-bold mb-1">{{ __('app.feature_pdf_title') }}</h3>
-                    <p class="small text-secondary mb-0">{{ __('app.feature_pdf_desc') }}</p>
-                </div>
-            </div>
-        </div>
-    </div>
 </div>
 @endsection
