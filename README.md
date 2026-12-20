@@ -10,14 +10,17 @@
    - Pencarian berdasarkan judul/lokasi/narasumber, filter tab kategori, dan paginasi Bootstrap 5.
    - Saat peserta mendaftar kegiatan, **NIK 16 digit** langsung dienkripsi AES-256 di tingkat database (`'nik' => 'encrypted'` pada `App\Models\Registration` & `App\Models\User`). Di database tersimpan sebagai *ciphertext*, sedangkan di antarmuka ditampilkan tersamar (`3174********0001`).
 2. **Presensi Hybrid (Live Token O(1) + Manual)**
-   - **Online (Peserta):** Memasukkan **Live Token 6 karakter** yang berganti otomatis setiap 5 menit menggunakan HMAC-SHA256 berbasis slot waktu (`Event::currentLiveToken()` & `Event::verifyLiveToken()`, kompleksitas **O(1)** tanpa CRON).
+   - **Online (Peserta):** Memasukkan **Live Token 6 karakter** yang berganti otomatis setiap 5 menit menggunakan HMAC-SHA256 berbasis slot waktu (`Event::currentLiveToken()` & `Event::verifyLiveToken()`, kompleksitas **O(1)** dengan toleransi 1 slot sebelumnya dan tanpa CRON).
    - **Manual / Offline (Narasumber & Admin):** Menandai atau membatalkan status hadir peserta secara langsung di halaman Daftar Peserta.
 3. **e-Certificate PDF Asinkron (Laravel Queue + DomPDF)**
    - Setelah kehadiran terverifikasi, `App\Jobs\GenerateCertificatePdfJob` dikirim ke antrean (`jobs` table) untuk membuat file PDF sertifikat (A4 landscape) di latar belakang.
    - Tersedia tombol unduh PDF serta halaman pratinjau HTML siap cetak (`window.print()`).
 4. **Ruang Webinar Interaktif (YouTube Live + Livewire Q&A)**
    - Terbuka otomatis setelah peserta terdaftar (serta untuk narasumber & admin), berisi video embed YouTube Live 16:9, tautan webinar/materi paparan, form presensi Live Token, dan ruang Tanya Jawab yang auto-refresh tiap 5 detik tanpa reload halaman.
-5. **Bilingual (Bahasa Indonesia & English)**
+5. **Manajemen Dinamis (CRUD Kegiatan, Kategori, Narasumber + Upload Poster)**
+   - Admin dapat menambah, mengubah, dan menghapus Kegiatan, Kategori, serta Narasumber secara dinamis.
+   - Form Tambah/Edit Kegiatan mendukung **upload gambar poster langsung** (`JPG`/`PNG`/`WEBP`, maks. 2 MB) ke `public/images/uploads/` dengan pembersihan file lama otomatis, atau memakai gambar bawaan lokal di `public/images/` sesuai kategori via `asset(...)`.
+6. **Bilingual (Bahasa Indonesia & English)**
    - Pergantian bahasa antarmuka, paginasi, dan pesan validasi langsung lewat tombol **ID / EN** di navbar.
 
 ---
@@ -28,7 +31,7 @@
 - **Composer** 2.x
 - **XAMPP** (MySQL / MariaDB)
 - **Koneksi internet** (untuk memuat Bootstrap 5 CDN, Bootstrap Icons, dan Google Fonts; gambar cover sudah tersimpan lokal di `public/images/`)
-- *(Tidak perlu Node.js / `npm run dev` karena frontend memakai Bootstrap 5 CDN dan CSS minimal di `public/css/portabkn.css`)*
+- *(Tidak perlu Node.js / Vite / `npm run dev` karena frontend memakai Bootstrap 5 CDN dan CSS minimal 81 baris di `public/css/portabkn.css`)*
 
 ---
 
@@ -94,7 +97,7 @@ Buka browser di **`http://127.0.0.1:8000`**.
 
 | Peran | Email | Password | Ringkasan Hak Akses |
 | :--- | :--- | :--- | :--- |
-| **Admin** | `admin@portabkn.id` | `password` | Dashboard statistik, CRUD penuh Kegiatan, Kategori & Narasumber, Daftar Peserta & Presensi |
+| **Admin** | `admin@portabkn.id` | `password` | Dashboard statistik, CRUD penuh Kegiatan (termasuk upload poster), Kategori & Narasumber, Daftar Peserta & Presensi |
 | **Narasumber** | `bambang@portabkn.id` | `password` | Dashboard Jadwal Saya, Live Token aktif, Presensi Peserta, Jawab & Moderasi Q&A |
 | **Peserta** | `peserta@portabkn.id` | `password` | Daftar Kegiatan (NIK terenkripsi), Ruang Webinar & Q&A, Presensi Live Token, Unduh e-Certificate |
 
@@ -130,9 +133,39 @@ Buka browser di **`http://127.0.0.1:8000`**.
 1. Login sebagai Admin lalu buka menu **Kelola Kegiatan** di navbar.
 2. Pantau 4 kartu statistik utama (*Total Kegiatan*, *Pendaftaran Dibuka*, *Total Kuota*, *Total Pendaftar*) serta distribusi jumlah kegiatan per kategori.
 3. Gunakan sidebar Admin di sebelah kiri untuk mengelola data secara dinamis:
-   - **Kelola Kegiatan:** Tambah (`+ Tambah Kegiatan`), edit, hapus kegiatan, serta kelola daftar peserta dan presensinya.
+   - **Kelola Kegiatan:** Tambah (`+ Tambah Kegiatan`), upload poster kegiatan (opsional), edit, hapus kegiatan, serta kelola daftar peserta dan presensinya.
    - **Kelola Kategori:** Tambah, ubah nama/warna badge, atau hapus kategori *(kategori yang masih dipakai kegiatan otomatis dilindungi dari penghapusan)*.
    - **Kelola Narasumber:** Tambah akun narasumber baru, ubah profil/kata sandi, atau hapus narasumber *(narasumber yang masih memiliki jadwal aktif tidak bisa dihapus)*.
+
+---
+
+## Struktur Proyek Ringkas
+
+```text
+app/
+├── Http/Controllers/       # Event, Registration, Speaker, Locale, Auth, Admin (Events/Categories/Speakers)
+├── Http/Middleware/        # SetLocaleMiddleware, RoleMiddleware
+├── Jobs/                   # GenerateCertificatePdfJob (Async Queue DomPDF)
+├── Livewire/               # EventQa (Livewire 3 Q&A real-time)
+└── Models/                 # User, Category, Event, Registration, Question
+database/
+├── migrations/             # 5 migrasi kustom + tabel bawaan users, cache, jobs
+└── seeders/                # CategorySeeder, UserSeeder, EventSeeder, DatabaseSeeder
+lang/
+├── id/ & id.json           # Bahasa Indonesia (app, auth, validation, pagination)
+└── en/                     # English (app, auth, validation)
+public/
+├── css/portabkn.css        # 81 baris CSS override Bootstrap 5.3.3
+└── images/                 # Gambar lokal bawaan + folder uploads/
+resources/views/
+├── layout/                 # master.blade.php, header.blade.php, footer.blade.php
+├── events/                 # index, show, participants, certificate, certificate_pdf
+├── registrations/          # index (Kegiatan Saya)
+├── speaker/                # dashboard (Jadwal Saya)
+├── admin/                  # events/, categories/, speakers/, partials/sidebar
+├── auth/                   # login, register
+└── livewire/               # event-qa
+```
 
 ---
 
@@ -142,7 +175,7 @@ Pengujian fitur berjalan di database SQLite in-memory (dikonfigurasi di `phpunit
 ```powershell
 php artisan test
 ```
-Semua **11 pengujian (150 assertions)** mencakup katalog & filter, pergantian bahasa ID/EN, middleware & proteksi role, CRUD penuh Kegiatan/Kategori/Narasumber, enkripsi NIK & batas kuota, Live Token O(1), antrean PDF DomPDF, dan Livewire Q&A.
+Semua **12 pengujian (162 assertions)** mencakup katalog & filter, pergantian bahasa ID/EN, middleware & proteksi role, CRUD penuh Kegiatan/Kategori/Narasumber, upload & pembersihan poster, enkripsi NIK & batas kuota, Live Token O(1), antrean PDF DomPDF, dan Livewire Q&A.
 
 ---
 
@@ -151,6 +184,7 @@ Semua **11 pengujian (150 assertions)** mencakup katalog & filter, pergantian ba
 - **Error `SQLSTATE[HY000] [2002] Connection refused`:** Layanan **MySQL** di XAMPP Control Panel belum dinyalakan. Klik **Start** pada MySQL lalu muat ulang halaman.
 - **Sertifikat PDF berstatus *sedang diproses* saat diunduh:** Jalankan `php artisan queue:work` di terminal terpisah agar antrean pembuatan PDF diproses, lalu muat ulang halaman. *(Alternatif cepat saat demo: klik **Pratinjau / Cetak HTML**).*
 - **Error `No application encryption key has been specified`:** Jalankan `php artisan key:generate`.
+- **Upload gambar gagal untuk file mendekati 2 MB:** Cek `upload_max_filesize` dan `post_max_size` di `php.ini` XAMPP (pastikan minimal `8M`).
 - **Tampilan kehilangan style:** Pastikan perangkat terhubung ke internet karena Bootstrap 5.3.3, Bootstrap Icons, dan Google Fonts (`DM Sans` & `JetBrains Mono`) dimuat dari CDN. Gambar cover kegiatan sudah tersimpan lokal di `public/images/` menggunakan `{{ asset(...) }}`.
 
 ---
@@ -160,7 +194,7 @@ Semua **11 pengujian (150 assertions)** mencakup katalog & filter, pergantian ba
 | Materi Kuliah | Implementasi di Proyek Ini |
 | :--- | :--- |
 | **Sesi 7 – Eloquent, Relasi, Seeder, Pagination, Blade Layout** | `app/Models/{User,Category,Event,Registration,Question}.php`, Seeder Faker `id_ID` (`database/seeders/*`), `Paginator::useBootstrapFive()` di `AppServiceProvider.php`, `resources/views/layout/{master,header,footer}.blade.php` (`@extends('layout.master')`, `@section('konten')`) |
-| **Sesi 8 – Form, Validasi, CSRF, CRUD Penuh** | `AdminEventController.php`, `AdminCategoryController.php`, `AdminSpeakerController.php`, dan view `resources/views/admin/*` (`@csrf`, `@method('PUT'/'DELETE')`, `old()`, `@error`) |
+| **Sesi 8 – Form, Validasi, CSRF, CRUD Penuh & Upload File** | `AdminEventController.php` (termasuk upload poster `multipart/form-data`), `AdminCategoryController.php`, `AdminSpeakerController.php`, dan view `resources/views/admin/*` (`@csrf`, `@method('PUT'/'DELETE')`, `old()`, `@error`) |
 | **Sesi 9 – Laravel Collection** | Statistik KPI (`count`, `sum`, `where`) & distribusi kategori (`groupBy`, `map`, `sortDesc`) di `AdminEventController.php`, `EventController.php`, dan `SpeakerController.php` |
 | **Sesi 10 – Localization (ID & EN)** | `lang/id/{app,validation,auth,pagination}.php`, `lang/id.json`, `lang/en/{app,validation,auth}.php`, route `/lang/{locale}` (`LocaleController.php`), fungsi `__('app.xxx')` |
 | **Sesi 11 – Session & Middleware** | `session(['locale' => ...])`, flash messages `->with('success'/'error')`, `SetLocaleMiddleware.php`, `RoleMiddleware.php` (terdaftar di `bootstrap/app.php`) |
